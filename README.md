@@ -1,119 +1,307 @@
-# Mobile Recharge Web Application - React + Vite + Tailwind CSS
+# PAYEASE - Mobile Recharge Web Application
 
-## Project Setup Complete ✅
+A full-stack mobile recharge web application built with React, Node.js, Express, and MongoDB. Users can browse recharge plans, make payments, and manage their recharge history. Admins can manage plans, users, and transactions via a dedicated dashboard.
 
-### Day 6 & 7 Assignment - Completed
+---
 
-## Features Implemented
+## Live Demo
 
-### Core React Concepts
-- ✅ JSX - All components use JSX syntax
-- ✅ Virtual DOM - React handles efficient updates
-- ✅ Functional Components - All components are functional
-- ✅ Props - Data passed between components (ServiceCard, PlanCard, etc.)
-- ✅ State - useState used throughout (Login, Dashboard, Recharge, Payment)
-- ✅ Component Hierarchy - Clear parent-child relationships
-- ✅ Folder Structure - Organized src/components, src/pages, src/context, src/data
+- **Frontend**: https://payease-frontend.onrender.com
+- **Backend API**: https://payease-backend-fmmh.onrender.com
+- **Health Check**: https://payease-backend-fmmh.onrender.com/health
 
-### Tailwind CSS Integration
-- ✅ Fully styled with Tailwind CSS
-- ✅ Responsive design
-- ✅ Gradient backgrounds
-- ✅ Hover effects and transitions
-- ✅ Custom utility classes
+---
 
-### Context API (Global State)
-- ✅ AppContext created for global state management
-- ✅ User authentication state
-- ✅ Selected operator and plan state
-- ✅ Transactions history
-- ✅ Context consumed in multiple components
+## Tech Stack
 
-### Components Created
-1. **Navbar.jsx** - Navigation bar with user info
-2. **Footer.jsx** - Footer with links
-3. **Sidebar.jsx** - Collapsible sidebar menu
-4. **ServiceCard.jsx** - Reusable service card with props
-5. **PlanCard.jsx** - Reusable plan display card
+### Frontend
+- React 19
+- Vite
+- Tailwind CSS
+- React Router DOM v7
+- Axios
+- Lucide React (icons)
+- Context API (global state)
 
-### Pages Created
-1. **Login.jsx** - Phone number authentication
-2. **Dashboard.jsx** - Main dashboard with services
-3. **Recharge.jsx** - Mobile recharge with operator detection
-4. **Payment.jsx** - Payment method selection
-5. **Success.jsx** - Transaction success screen
+### Backend
+- Node.js
+- Express.js
+- MongoDB + Mongoose
+- JWT Authentication
+- bcryptjs (password hashing)
+- express-validator
+- CORS
 
-## How to Run
+### Deployment
+- Frontend: Render (Static Site)
+- Backend: Render (Web Service)
+- Database: MongoDB Atlas
 
-```bash
-cd recharge-app
-npm install
-npm run dev
-```
-
-Open http://localhost:5173 in your browser
+---
 
 ## Project Structure
 
 ```
-recharge-app/
-├── src/
+PAYEASE/
+├── src/                          # Frontend source
+│   ├── assets/                   # Images (operator logos, backgrounds)
 │   ├── components/
 │   │   ├── Navbar.jsx
 │   │   ├── Footer.jsx
 │   │   ├── Sidebar.jsx
+│   │   ├── Header.jsx
+│   │   ├── TopNav.jsx
+│   │   ├── PlanCard.jsx
 │   │   ├── ServiceCard.jsx
-│   │   └── PlanCard.jsx
+│   │   ├── LoadingSpinner.jsx
+│   │   ├── ProtectedRoute.jsx
+│   │   └── AdminProtectedRoute.jsx
 │   ├── pages/
+│   │   ├── Home.jsx
 │   │   ├── Login.jsx
+│   │   ├── Signup.jsx
 │   │   ├── Dashboard.jsx
-│   │   ├── Recharge.jsx
-│   │   ├── Payment.jsx
-│   │   └── Success.jsx
+│   │   ├── Plans.jsx
+│   │   ├── PaymentPage.jsx
+│   │   ├── Success.jsx
+│   │   ├── Profile.jsx
+│   │   ├── History.jsx
+│   │   ├── AdminDashboard.jsx
+│   │   ├── RechargeType.jsx
+│   │   ├── MobileInput.jsx
+│   │   ├── Wallet.jsx
+│   │   ├── Offers.jsx
+│   │   ├── Contacts.jsx
+│   │   ├── Notifications.jsx
+│   │   ├── Support.jsx
+│   │   ├── Analytics.jsx
+│   │   ├── AutoRecharge.jsx
+│   │   ├── BillPayment.jsx
+│   │   ├── DTH.jsx
+│   │   ├── Insurance.jsx
+│   │   ├── QRScanner.jsx
+│   │   └── Welcome.jsx
 │   ├── context/
-│   │   └── AppContext.jsx
+│   │   └── AppContext.jsx         # Global state (user, admin, transactions)
+│   ├── config/
+│   │   └── api.js                 # API base URL config
+│   ├── services/
+│   │   └── authService.js         # Auth API calls (login, register)
 │   ├── data/
-│   │   └── planData.js
+│   │   └── planData.js            # Static plan data (fallback)
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css
-├── NOTES.md (React concepts documentation)
-└── README.md
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── database.js        # MongoDB connection
+│   │   ├── middleware/
+│   │   │   └── auth.js            # JWT middleware
+│   │   ├── models/
+│   │   │   ├── User.js
+│   │   │   ├── Admin.js
+│   │   │   ├── Plan.js
+│   │   │   └── Recharge.js
+│   │   ├── routes/
+│   │   │   ├── auth.js
+│   │   │   ├── users.js
+│   │   │   ├── plans.js
+│   │   │   ├── recharges.js
+│   │   │   ├── wallet.js
+│   │   │   └── admin.js
+│   │   ├── seeders/
+│   │   │   └── planSeeder.js      # Seeds 60+ plans into DB
+│   │   └── server.js
+│   ├── .env
+│   └── package.json
+├── _redirects                     # SPA routing for Render
+├── vite.config.js
+├── tailwind.config.js
+└── package.json
 ```
 
-## State Management Examples
+---
 
-### Local State (useState)
-- Login page: phone number input
-- Dashboard: quick mobile input
-- Recharge: mobile number, operator, category selection
-- Payment: payment method selection
-- Sidebar: open/close state
+## Features
 
-### Global State (Context API)
-- User authentication
-- Selected operator
-- Selected plan
-- Transaction history
+### User Features
+- Register and login with phone number and password
+- Browse recharge plans by operator (Jio, Airtel, Vi, BSNL)
+- Filter plans by category (Popular, Unlimited, Data Packs, Annual, Talktime)
+- Recharge without login (guest mode)
+- Payment methods: UPI, Debit Card, Credit Card, Net Banking, Wallet
+- View recharge history
+- Manage profile
+- Wallet balance
 
-## Props Usage Examples
-- ServiceCard receives: icon, title, subtitle, onClick, gradient
-- PlanCard receives: plan, onSelect, isPopular
-- Sidebar receives: isOpen, onClose
-- All pages receive: onNavigate function
+### Admin Features
+- Admin login (email + password)
+- View all users
+- View all recharge transactions and revenue stats
+- Add, edit, delete recharge plans
+- Dashboard with total users, recharges, revenue, and success rate
 
-## Assignment Completion Summary
+---
 
-✅ Day 6 Tasks:
-1. React project setup with Vite
-2. Core concepts documented in NOTES.md
-3. Reusable components created (Navbar, Footer, Sidebar)
-4. Proper folder structure implemented
+## API Endpoints
 
-✅ Day 7 Tasks:
-1. Tailwind CSS integrated and used throughout
-2. Props used to make components dynamic
-3. useState implemented for interactivity
-4. Context API for global state management
-5. All necessary components built
-6. Everything integrated in App.jsx
+### Auth
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Register new user |
+| POST | `/api/auth/login` | Login with phone + password |
+| POST | `/api/auth/login-email` | Login with email + password |
+
+### Plans
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/plans` | Get all plans (supports `?operator=Jio&category=Popular`) |
+| GET | `/api/plans/:id` | Get plan by ID |
+| GET | `/api/plans/popular/all` | Get popular plans |
+
+### Recharges
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/recharges` | Create recharge (auth or guest) |
+| GET | `/api/recharges/my-recharges` | Get user's recharge history |
+
+### Admin
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/admin/login` | Admin login |
+| GET | `/api/admin/users` | Get all users |
+| GET | `/api/admin/plans` | Get all plans |
+| POST | `/api/admin/plans` | Add new plan |
+| PUT | `/api/admin/plans/:id` | Update plan |
+| DELETE | `/api/admin/plans/:id` | Delete plan |
+| GET | `/api/admin/recharges` | Get all recharges |
+| GET | `/api/admin/stats` | Get dashboard stats |
+
+---
+
+## Local Setup
+
+### Prerequisites
+- Node.js v18+
+- MongoDB Atlas account (or local MongoDB)
+
+### Frontend Setup
+
+```bash
+# Clone the repo
+git clone https://github.com/Siva-Barath/PAYEASE--Frontend.git
+cd PAYEASE--Frontend
+
+# Install dependencies
+npm install
+
+# Create .env file
+echo "VITE_API_URL=http://localhost:3001/api" > .env
+
+# Run development server
+npm run dev
+```
+
+Frontend runs on: http://localhost:5173
+
+### Backend Setup
+
+```bash
+cd backend
+
+# Install dependencies
+npm install
+
+# Create .env file
+PORT=3001
+MONGODB_URI=your_mongodb_atlas_uri
+JWT_SECRET=your_jwt_secret_key
+NODE_ENV=development
+FRONTEND_URL=http://localhost:5173
+
+# Run development server
+npm run dev
+```
+
+Backend runs on: http://localhost:3001
+
+### Seed Plans into Database
+
+```bash
+cd backend
+node src/seeders/planSeeder.js
+```
+
+This inserts 60+ plans for all operators (Jio, Airtel, Vi, BSNL) across all categories.
+
+---
+
+## Environment Variables
+
+### Frontend (.env)
+```
+VITE_API_URL=https://payease-backend-fmmh.onrender.com/api
+```
+
+### Backend (.env)
+```
+PORT=3001
+MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/payease
+JWT_SECRET=your_secret_key
+NODE_ENV=production
+FRONTEND_URL=https://payease-frontend.onrender.com
+```
+
+---
+
+## Deployment
+
+### Frontend (Render Static Site)
+- **Build Command**: `npm install && npm run build`
+- **Publish Directory**: `dist`
+- **Environment Variable**: `VITE_API_URL=https://payease-backend-fmmh.onrender.com/api`
+- **Redirects/Rewrites**: `/* → /index.html` (for SPA routing)
+
+### Backend (Render Web Service)
+- **Start Command**: `node src/server.js`
+- **Environment Variables**: Set all backend `.env` variables in Render dashboard
+
+---
+
+## Admin Login
+
+```
+Email: admin@gmail.com
+Password: admin123
+```
+
+Navigate to `/login` → click "Admin Login" tab to access the admin dashboard.
+
+---
+
+## Application Routes
+
+| Route | Description | Auth Required |
+|-------|-------------|---------------|
+| `/` | Home page | No |
+| `/login` | User/Admin login | No |
+| `/signup` | Register | No |
+| `/plans` | Browse recharge plans | No |
+| `/payment` | Payment page | No (guest allowed) |
+| `/success` | Payment success | No |
+| `/dashboard` | User dashboard | Yes |
+| `/profile` | User profile | Yes |
+| `/recharge` | Recharge type selection | Yes |
+| `/admin` | Admin dashboard | Admin only |
+
+---
+
+## Supported Operators
+
+| Operator | Categories |
+|----------|-----------|
+| Jio | Popular, Unlimited, Data Packs, Annual, Talktime |
+| Airtel | Popular, Unlimited, Data Packs, Annual, Talktime |
+| Vi | Popular, Unlimited, Data Packs, Annual, Talktime |
+| BSNL | Popular, Unlimited, Data Packs, Annual, Talktime |

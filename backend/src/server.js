@@ -40,6 +40,11 @@ app.get('/health', (req, res) => {
   res.json({ status: 'OK', message: 'TOPIFY Backend is running' });
 });
 
+// Keep-alive endpoint
+app.get('/api/keep-alive', (req, res) => {
+  res.json({ status: 'awake', timestamp: new Date().toISOString() });
+});
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
@@ -63,4 +68,17 @@ const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`🚀 TOPIFY Backend running on port ${PORT}`);
   console.log(`📱 Health check: http://localhost:${PORT}/health`);
+  
+  // Self-ping to keep server awake (only in production)
+  if (process.env.NODE_ENV === 'production') {
+    const serverUrl = process.env.SERVER_URL || `http://localhost:${PORT}`;
+    setInterval(async () => {
+      try {
+        const response = await fetch(`${serverUrl}/api/keep-alive`);
+        console.log('Keep-alive ping:', response.status);
+      } catch (error) {
+        console.log('Keep-alive ping failed:', error.message);
+      }
+    }, 14 * 60 * 1000); // Ping every 14 minutes
+  }
 });
